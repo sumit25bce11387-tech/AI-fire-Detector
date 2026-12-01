@@ -14,10 +14,27 @@ ai-fire-detection-system/
 │   └── best.pt       # Trained YOLO weights
 ├── python/
 │   └── main.py       # Camera detection and serial communication
+├── circuit-diagram.png # Project wiring diagram
 └── README.md
 ```
 
 The Python program builds the model path relative to its own file, so it expects the weights at `Models/best.pt` in the project root.
+
+## Circuit diagram
+
+The diagram shows the Arduino wiring and separate 6V power supply for the water pump.
+
+![Circuit diagram for the AI fire detection and suppression project](circuit-diagram.png)
+
+| Component | Arduino connection |
+|---|---|
+| I2C LCD | SDA → A4, SCL → A5, VCC → 5V, GND → GND |
+| Smoke sensor | AO → A0, VCC → 5V, GND → GND |
+| Active buzzer | + → D8, − → GND |
+| LED | D9 → 220Ω resistor → LED anode; LED cathode → GND |
+| Relay module | IN → D7, VCC → 5V, GND → GND |
+
+The pump uses its own 6V DC supply and is switched through the relay's COM and NO contacts. Do not power the pump from the Arduino 5V pin. Verify the relay trigger polarity and the pump and relay ratings before connecting the load; this sketch activates the relay by setting D7 HIGH.
 
 ## Hardware used by the sketch
 
